@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMP = tempfile.TemporaryDirectory()
 shutil.copy2(ROOT / 'bakerydemodb', Path(TEMP.name) / 'db.sqlite3')
 os.environ['BAKERY_TEST_DB'] = str(Path(TEMP.name) / 'db.sqlite3')
+shutil.copytree(ROOT / 'bakerydemo/media', Path(TEMP.name) / 'media')
+os.environ['BAKERY_TEST_MEDIA'] = str(Path(TEMP.name) / 'media')
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'tests.settings')
 import django
 django.setup()
