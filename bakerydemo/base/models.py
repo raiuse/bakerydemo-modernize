@@ -5,18 +5,16 @@ from django.db import models
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
 
-from wagtail.admin.edit_handlers import (
+from wagtail.admin.panels import (
     FieldPanel,
     FieldRowPanel,
     InlinePanel,
     MultiFieldPanel,
-    PageChooserPanel,
-    StreamFieldPanel,
 )
-from wagtail.core.fields import RichTextField, StreamField
-from wagtail.core.models import Collection, Page
+from wagtail.fields import RichTextField, StreamField
+from wagtail.models import Collection, Page
 from wagtail.contrib.forms.models import AbstractEmailForm, AbstractFormField
-from wagtail.images.edit_handlers import ImageChooserPanel
+from wagtail.admin.panels import FieldPanel as ImageChooserPanel
 from wagtail.search import index
 from wagtail.snippets.models import register_snippet
 
@@ -126,7 +124,7 @@ class StandardPage(Page):
     )
     content_panels = Page.content_panels + [
         FieldPanel('introduction', classname="full"),
-        StreamFieldPanel('body'),
+        FieldPanel('body'),
         ImageChooserPanel('image'),
     ]
 
@@ -254,7 +252,7 @@ class HomePage(Page):
             FieldPanel('hero_text', classname="full"),
             MultiFieldPanel([
                 FieldPanel('hero_cta'),
-                PageChooserPanel('hero_cta_link'),
+                FieldPanel('hero_cta_link'),
             ]),
         ], heading="Hero section"),
         MultiFieldPanel([
@@ -262,19 +260,19 @@ class HomePage(Page):
             FieldPanel('promo_title'),
             FieldPanel('promo_text'),
         ], heading="Promo section"),
-        StreamFieldPanel('body'),
+        FieldPanel('body'),
         MultiFieldPanel([
             MultiFieldPanel([
                 FieldPanel('featured_section_1_title'),
-                PageChooserPanel('featured_section_1'),
+                FieldPanel('featured_section_1'),
             ]),
             MultiFieldPanel([
                 FieldPanel('featured_section_2_title'),
-                PageChooserPanel('featured_section_2'),
+                FieldPanel('featured_section_2'),
             ]),
             MultiFieldPanel([
                 FieldPanel('featured_section_3_title'),
-                PageChooserPanel('featured_section_3'),
+                FieldPanel('featured_section_3'),
             ]),
         ], heading="Featured homepage sections", classname="collapsible")
     ]
@@ -317,7 +315,7 @@ class GalleryPage(Page):
 
     content_panels = Page.content_panels + [
         FieldPanel('introduction', classname="full"),
-        StreamFieldPanel('body'),
+        FieldPanel('body'),
         ImageChooserPanel('image'),
         FieldPanel('collection'),
     ]
@@ -354,7 +352,7 @@ class FormPage(AbstractEmailForm):
     # related_name value
     content_panels = AbstractEmailForm.content_panels + [
         ImageChooserPanel('image'),
-        StreamFieldPanel('body'),
+        FieldPanel('body'),
         InlinePanel('form_fields', label="Form fields"),
         FieldPanel('thank_you_text', classname="full"),
         MultiFieldPanel([
